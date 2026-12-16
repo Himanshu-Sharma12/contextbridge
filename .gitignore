@@ -1,0 +1,28 @@
+# Unrelated local skill repository (kept per workspace policy)
+unslop/
+
+# OS & editor files
+.DS_Store
+*.swp
+*.swo
+
+# Environment files (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Dependencies & build outputs
+node_modules/
+dist/
+coverage/
+.turbo/
+playwright-report/
+test-results/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Local development document storage
+.local-storage/

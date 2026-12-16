@@ -1,0 +1,1164 @@
+# ContextBridge
+## Master Product Requirements & Technical Blueprint
+
+**Product category:** Continuous Intelligence Layer for Human-AI Work  
+**Product vision:** One personal intelligence layer that understands you, understands your projects, learns from your work, and connects every AI you use.
+
+**Tagline:** Your memory. Your intelligence. Your AI-powered workflow.
+
+**Document status:** Initial product specification — Version 1.0
+
+---
+
+# 1. Executive Summary
+
+ContextBridge is a cross-platform AI intelligence and workflow platform that creates continuity between people, their projects, and the AI tools they use.
+
+It builds two interconnected intelligence profiles:
+
+- **Personal Intelligence Twin:** Understands the user's preferences, working style, coding habits, tools, skills, goals and workflows.
+- **Project Intelligence Twin:** Understands a project's architecture, codebase, technologies, decisions, conventions, history, errors and development processes.
+
+ContextBridge combines these profiles to provide relevant context to AI assistants, generate project-specific instructions, explain workflows visually, transfer work between AI platforms, track token usage and costs, and automate approved tasks.
+
+The system learns from verified outcomes, not just conversations.
+
+## Core promise
+
+A user should not need to repeatedly explain:
+
+- Who they are and how they work.
+- What project they are working on.
+- What decisions were previously made.
+- What has already been attempted.
+- What failed and what fixed it.
+- What rules and constraints must be followed.
+- What the next step should be.
+
+ContextBridge provides this continuity across supported AI tools.
+
+---
+
+# 2. Target Users
+
+## Primary launch audience
+
+Individual developers and AI power users.
+
+## Future audiences
+
+- Students and researchers.
+- Freelancers and consultants.
+- Product managers.
+- Designers and creators.
+- Technical teams.
+- Businesses and organizations.
+
+## Core user problems
+
+1. AI assistants forget important context.
+2. Users repeatedly explain the same project.
+3. Different AI tools do not share task continuity.
+4. AI-generated instructions are generic or inconsistent.
+5. Project knowledge is scattered across repositories, conversations and documents.
+6. Users repeat debugging processes.
+7. AI workflows are difficult to understand.
+8. AI automation can perform unintended actions.
+9. Token consumption and API costs are difficult to monitor across providers.
+10. Successful workflows are not systematically reused.
+
+---
+
+# 3. Product Architecture — Nine Intelligence Engines
+
+## Engine 1: Personal Intelligence Engine
+
+Purpose: Understand how the individual works.
+
+Capabilities:
+- Workstyle DNA.
+- Personal AI Identity.
+- Coding-style analysis.
+- Tool and framework preferences.
+- Problem-solving patterns.
+- Debugging habits.
+- Learning preferences.
+- Collaboration preferences.
+- Productivity intelligence.
+- Goal and progress tracking.
+- Behaviour evolution.
+- Proactive recommendations.
+
+The engine must distinguish temporary requests from recurring patterns and user-confirmed preferences.
+
+## Engine 2: Unified Memory Engine
+
+Purpose: Build reliable, searchable, structured memory.
+
+Memory types:
+- Episodic memory: previous interactions and events.
+- Semantic memory: facts and knowledge.
+- Procedural memory: successful workflows.
+- Project memory: project-specific information.
+- Temporal memory: decisions and changes over time.
+- Failure memory: errors, failed attempts and confirmed fixes.
+- Decision memory: why important choices were made.
+
+Memory management:
+- Duplicate detection.
+- Contradiction detection.
+- Expiration and freshness.
+- Confidence scores.
+- Evidence and source tracking.
+- User review and approval.
+- Project-specific and global scopes.
+- Export, correction and deletion.
+
+## Engine 3: Project Intelligence Engine
+
+Purpose: Understand projects deeply.
+
+Project DNA Scanner inputs:
+- GitHub repositories.
+- Authorized local project folders.
+- README and documentation.
+- Configuration files.
+- Architecture diagrams.
+- Issues and pull requests.
+- Imported AI conversations.
+- Logs and test results.
+
+Analysis:
+- Technology stack.
+- Frontend and backend architecture.
+- Database structure.
+- API relationships.
+- Authentication and authorization.
+- Dependencies.
+- Testing and deployment.
+- Technical debt.
+- Architecture decisions.
+- Coding conventions.
+- Security risks.
+- Documentation gaps.
+
+Outputs:
+- Project profile.
+- Architecture overview.
+- Project onboarding guide.
+- Implementation blueprint.
+- Project resume.
+- Technical debt report.
+- Project-specific AI instructions.
+
+## Engine 4: Context and Instruction Engine
+
+Purpose: Give every connected AI the correct information.
+
+Capabilities:
+- Context retrieval.
+- Context compression.
+- Context quality scoring.
+- Instruction generation.
+- Platform-specific instruction compilation.
+- AI session handoff.
+- Prompt optimization.
+- Personal skill generation.
+- Project guardrail recommendations.
+
+Supported output formats should include:
+- CLAUDE.md.
+- AGENTS.md.
+- .github/copilot-instructions.md.
+- Cursor rules.
+- Claude Code skills.
+- Supported agent hooks and permission configurations.
+- ContextBridge project context exports.
+
+Every platform adapter must follow the actual format and capabilities of that platform.
+
+## Engine 5: Visual and Learning Engine
+
+Purpose: Make complex technical workflows understandable.
+
+Capabilities:
+- Interactive workflow diagrams.
+- Architecture visualization.
+- Frontend-to-backend request flows.
+- Database relationship diagrams.
+- API flow explanations.
+- Authentication flow explanations.
+- Debugging flow visualization.
+- Animated execution traces.
+- Step-by-step explanations.
+- Beginner and advanced learning modes.
+- Voice narration.
+- Export to SVG, PNG and Mermaid.
+
+Visual explanations should be grounded in available project evidence. Inferred or illustrative flows must be labelled clearly.
+
+## Engine 6: Agent and Automation Engine
+
+Purpose: Convert instructions into controlled workflows.
+
+Workflow:
+1. Understand the request.
+2. Retrieve relevant personal and project context.
+3. Analyze project requirements.
+4. Create an execution plan.
+5. Explain the workflow visually.
+6. Identify tools and permissions.
+7. Request approval where required.
+8. Execute authorized actions.
+9. Run tests and verification.
+10. Report results and update memory.
+
+Specialized agents:
+- Architect Agent.
+- Developer Agent.
+- Security Agent.
+- Testing Agent.
+- Documentation Agent.
+- Code Review Agent.
+
+Agents must share relevant context and coordinate through controlled orchestration.
+
+Automation permission levels:
+- Suggest only.
+- Approve and execute.
+- Limited pre-authorized automation.
+
+Destructive operations, production deployments, credential changes and Git pushes require explicit approval unless a narrowly scoped authorization mechanism explicitly permits them.
+
+## Engine 7: Trust and Safety Engine
+
+Purpose: Make the system transparent and safe.
+
+Capabilities:
+- Permission management.
+- Memory provenance.
+- Confidence and evidence tracking.
+- Policy enforcement.
+- Audit logs.
+- Approval management.
+- Secret detection.
+- Contradiction detection.
+- Automation verification.
+- Rollback support where available.
+- Integration health monitoring.
+- Observability.
+
+Important: Prompt instructions alone cannot enforce security policies. Deterministic enforcement requires supported hooks, wrappers, operating-system permissions, CI checks or equivalent controls.
+
+## Engine 8: Integration and Ecosystem Engine
+
+Initial integrations:
+- ChatGPT.
+- Claude.
+- Gemini.
+- GitHub.
+- Chrome.
+- VS Code.
+- OpenAI API.
+- Anthropic API.
+- Gemini API.
+
+Future integrations:
+- Desktop application.
+- Mobile application.
+- Other IDEs.
+- Additional AI assistants.
+- MCP-compatible clients.
+- Third-party applications.
+- Team collaboration tools.
+- ContextBridge Developer API.
+- Workflow and skill marketplace.
+
+Integration methods:
+- Official APIs.
+- Authorized browser extensions.
+- IDE extensions.
+- MCP servers.
+- Manual conversation imports and exports.
+- User-authorized repository access.
+
+Do not assume unrestricted access to private conversations or internal platform data.
+
+## Engine 9: AI Usage and Token Intelligence Engine
+
+Purpose: Understand AI consumption, performance and expenditure.
+
+Capture where available:
+- Input tokens.
+- Output tokens.
+- Cached tokens.
+- Reasoning tokens.
+- Total tokens.
+- Model name.
+- Provider.
+- Conversation and session.
+- Project and task.
+- API costs.
+- Context-window usage.
+- Timestamp.
+- Measurement source.
+
+Analytics:
+- Daily, weekly and monthly usage.
+- Model-wise consumption.
+- Project-wise consumption.
+- Session-wise consumption.
+- Input versus output tokens.
+- Cost per task.
+- Expensive conversations.
+- Usage trends.
+- Spending forecasts.
+- Model performance comparisons.
+
+Budget manager:
+- Daily budgets.
+- Monthly budgets.
+- Project budgets.
+- Provider budgets.
+- Model budgets.
+- Configurable alerts at 50%, 75%, 90% and 100%.
+
+Optimization:
+- Remove duplicate context.
+- Compress instructions.
+- Recommend suitable cheaper models.
+- Detect unnecessary model upgrades.
+- Reduce redundant AI interactions.
+- Identify excessive context usage.
+- Compare quality against cost.
+
+**Accuracy requirement:** Provider-reported usage must be distinguished from estimated token counts and estimated costs. Historical costs must retain the pricing version used when calculated. Subscription usage must not be misrepresented as exact API expenditure.
+
+---
+
+# 4. Signature Product Capabilities
+
+These capabilities combine the nine engines into the central ContextBridge experience.
+
+## 4.1 Personal + Project Intelligence Twin
+
+Combines the user's Workstyle DNA with the project's Project DNA.
+
+Example:
+
+A developer asks an AI to implement authentication.
+
+ContextBridge understands:
+- The user's preferred coding conventions.
+- The existing project's architecture.
+- Its authentication implementation.
+- Existing database relationships.
+- Testing conventions.
+- Previous decisions.
+- Security requirements.
+
+It then prepares relevant instructions and a project-specific implementation plan.
+
+## 4.2 AI Handoff Protocol
+
+Transfers an active task between supported AI assistants.
+
+The handoff package contains:
+- Original objective.
+- Current task status.
+- Completed work.
+- Files changed.
+- Decisions.
+- Relevant context.
+- Failed attempts.
+- Errors.
+- Tests performed.
+- Pending work.
+- Constraints.
+- Recommended next action.
+
+The receiving AI should continue from the actual state rather than restart the work.
+
+## 4.3 AI Failure Memory
+
+Records:
+- Failed approach.
+- Error message.
+- Environment.
+- Suspected cause.
+- Confirmed cause.
+- Working solution.
+- Verification evidence.
+
+A failed attempt must never automatically become a confirmed solution.
+
+## 4.4 Personal AI Skills Library
+
+Identifies recurring successful workflows and converts them into:
+- Reusable AI skills.
+- Project-specific workflows.
+- Instruction templates.
+- Debugging procedures.
+- Testing processes.
+
+Skills are editable, versioned and exportable.
+
+## 4.5 Context Quality Score
+
+Evaluates:
+- Relevance.
+- Accuracy.
+- Freshness.
+- Completeness.
+- Duplicate content.
+- Contradictions.
+- Source reliability.
+- Token efficiency.
+
+Generates an optimized context package for the current task.
+
+## 4.6 Workflow Visual Intelligence
+
+A user can ask:
+
+"Explain how my application processes a login request."
+
+ContextBridge can generate:
+- Interactive architecture diagram.
+- Frontend request.
+- Backend route.
+- Authentication logic.
+- Database interaction.
+- Response handling.
+- Error handling.
+- Voice explanation.
+
+Users can inspect individual nodes and request deeper explanations.
+
+## 4.7 What-if Simulator
+
+Compares possible technical decisions.
+
+For example:
+- Monolith versus microservices.
+- PostgreSQL versus MongoDB.
+- Different AI models.
+- Alternative deployment strategies.
+
+Reports:
+- Advantages.
+- Disadvantages.
+- Complexity.
+- Estimated costs.
+- Risks.
+- Maintenance impact.
+- Implementation effort.
+
+Estimates must be labelled as estimates. Optional prototypes should run in isolated environments.
+
+---
+
+# 5. Main Application Modules
+
+The web application should contain:
+
+1. Overview Dashboard.
+2. Personal Intelligence.
+3. Memory Center.
+4. Projects.
+5. Project DNA.
+6. Context Studio.
+7. Instruction Studio.
+8. Workflow Studio.
+9. Voice Assistant.
+10. Automation Center.
+11. AI Skills Library.
+12. AI Usage and Costs.
+13. Model Performance.
+14. Decision Timeline.
+15. Failure Memory.
+16. What-if Simulator.
+17. Integrations.
+18. Trust and Permissions.
+19. Goals and Progress.
+20. Settings.
+
+---
+
+# 6. Recommended Technical Architecture
+
+## Frontend
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- React Flow for interactive diagrams.
+- Mermaid for portable diagrams.
+- Framer Motion for animations.
+- TanStack Query for server-state management.
+
+## Backend
+
+- Node.js.
+- NestJS.
+- TypeScript.
+- REST API.
+- WebSocket support for real-time updates.
+
+## Database
+
+- PostgreSQL.
+- pgvector for semantic retrieval.
+- Redis for caching and background-job coordination when needed.
+- Object storage for authorized documents and media.
+
+Do not introduce a separate graph database or dedicated vector database in the MVP.
+
+## Authentication
+
+- Supabase Auth initially.
+- Role-based access control.
+- OAuth integrations.
+- Secure session management.
+
+## AI provider layer
+
+Create a provider-independent abstraction for:
+- OpenAI.
+- Anthropic.
+- Google Gemini.
+- Additional providers later.
+
+Each adapter should normalize requests, responses, errors and available usage metadata.
+
+## Browser integration
+
+- Chrome Manifest V3.
+- Site-specific adapters.
+- Optional permissions.
+- Explicit user activation.
+- Manual import/export fallback.
+
+## IDE integration
+
+- VS Code Extension API.
+- Project context access.
+- User-authorized file reading.
+- Context package generation.
+- Supported instruction and policy export.
+
+## Infrastructure
+
+- Docker.
+- Environment-based configuration.
+- CI/CD.
+- Structured logging.
+- Monitoring.
+- Automated backups.
+- Encrypted credential storage.
+
+---
+
+# 7. System Architecture and Data Flow
+
+The system follows this general sequence:
+
+**Data Sources**
+
+AI assistants, browser pages, IDEs, GitHub, repositories, documents, logs, voice and provider usage metadata.
+
+↓
+
+**Collection Layer**
+
+Browser extension, IDE extension, official APIs, imports and integrations.
+
+↓
+
+**Normalization Layer**
+
+Convert incoming information into structured events with source, timestamp, permissions and provenance.
+
+↓
+
+**Intelligence Processing**
+
+Personal profile analysis, project analysis, memory extraction, task detection, failure analysis and usage normalization.
+
+↓
+
+**Unified Intelligence Store**
+
+Personal memory, project memory, procedural memory, failure memory, decisions, policies and usage events.
+
+↓
+
+**Context and Reasoning Layer**
+
+Context retrieval, context scoring, instruction compilation, project blueprint generation, visual explanation and model selection.
+
+↓
+
+**User Experience**
+
+Dashboard, workflow studio, voice assistant, context packs, reports and recommendations.
+
+↓
+
+**Approval and Automation Layer**
+
+Permission validation, approval, authorized tool execution, testing and verification.
+
+↓
+
+**Feedback Loop**
+
+Record outcomes, update relevant memories, measure performance and improve future recommendations.
+
+The memory engine must never execute tools directly. All actions must pass through the automation and permission layers.
+
+---
+
+# 8. Initial Database Design
+
+Use PostgreSQL with UUID primary keys, timestamps, foreign keys and appropriate indexes.
+
+## Identity and organization
+
+- users
+- user_profiles
+- organizations
+- organization_members
+- user_preferences
+- personal_identity_profiles
+
+## Projects
+
+- projects
+- project_members
+- project_repositories
+- project_technology_profiles
+- project_architecture
+- project_decisions
+- project_snapshots
+- project_scans
+
+## Memory
+
+- memories
+- memory_sources
+- memory_evidence
+- memory_embeddings
+- memory_relationships
+- memory_versions
+- memory_feedback
+- memory_conflicts
+
+## Workstyle and skills
+
+- workstyle_profiles
+- workstyle_observations
+- user_goals
+- skills
+- skill_versions
+- skill_executions
+
+## Tasks and handoffs
+
+- tasks
+- task_events
+- task_artifacts
+- task_handoffs
+- task_outcomes
+- failure_records
+
+## Context and instructions
+
+- context_packages
+- context_package_items
+- instruction_templates
+- generated_instructions
+- guardrail_policies
+- policy_versions
+
+## Automation and permissions
+
+- workflows
+- workflow_steps
+- workflow_executions
+- approval_requests
+- execution_logs
+- permission_grants
+- audit_logs
+
+## AI usage
+
+- ai_providers
+- ai_models
+- ai_sessions
+- ai_usage_events
+- pricing_snapshots
+- budgets
+- budget_alerts
+- model_evaluations
+
+## Integrations
+
+- integrations
+- integration_credentials
+- integration_events
+- integration_health
+
+## Documents and media
+
+- documents
+- document_versions
+- media_assets
+- document_processing_jobs
+
+Credentials must be encrypted and separated from ordinary application data. Usage events must not store API secrets or raw credentials.
+
+---
+
+# 9. Initial API Structure
+
+Base path: `/api/v1`
+
+## Authentication
+
+- POST /auth/register
+- POST /auth/login
+- POST /auth/logout
+- GET /auth/me
+
+## Personal Intelligence
+
+- GET /personal/profile
+- PATCH /personal/profile
+- GET /personal/workstyle
+- GET /personal/observations
+- POST /personal/feedback
+
+## Memory
+
+- GET /memories
+- POST /memories
+- GET /memories/:id
+- PATCH /memories/:id
+- DELETE /memories/:id
+- POST /memories/search
+- POST /memories/feedback
+- POST /memories/review
+
+## Projects
+
+- GET /projects
+- POST /projects
+- GET /projects/:id
+- PATCH /projects/:id
+- POST /projects/:id/scan
+- GET /projects/:id/dna
+- GET /projects/:id/decisions
+- GET /projects/:id/technical-debt
+
+## Context
+
+- POST /context/prepare
+- POST /context/score
+- POST /context/compress
+- GET /context/packages
+- POST /context/handoff
+- GET /context/handoff/:id
+
+## Instructions
+
+- POST /instructions/generate
+- GET /instructions
+- POST /instructions/export
+- POST /instructions/validate
+
+## Workflows
+
+- POST /workflows
+- GET /workflows
+- GET /workflows/:id
+- POST /workflows/:id/execute
+- POST /workflows/:id/approve
+- POST /workflows/:id/cancel
+
+## AI usage
+
+- POST /usage/events
+- GET /usage/summary
+- GET /usage/models
+- GET /usage/projects
+- GET /usage/sessions
+- GET /usage/costs
+- GET /usage/forecasts
+
+## Budgets
+
+- GET /budgets
+- POST /budgets
+- PATCH /budgets/:id
+- GET /budgets/alerts
+
+## Integrations
+
+- GET /integrations
+- POST /integrations/connect
+- POST /integrations/disconnect
+- GET /integrations/health
+
+All endpoints must enforce authentication, authorization, validation, rate limits and audit requirements appropriate to their operation.
+
+---
+
+# 10. UI/UX Design Direction
+
+## Product personality
+
+ContextBridge should feel:
+- Intelligent.
+- Calm.
+- Professional.
+- Technical but accessible.
+- Modern.
+- Trustworthy.
+- Visually clear.
+
+Avoid an overcrowded dashboard or excessive animation.
+
+## Dashboard
+
+Display:
+- Active projects.
+- Recent AI sessions.
+- Current tasks.
+- Memory updates awaiting review.
+- Recent decisions.
+- AI usage and token consumption.
+- Budget status.
+- Recommended next steps.
+- Integration health.
+
+## Project workspace
+
+Each project should have:
+- Overview.
+- Architecture.
+- Technology stack.
+- Memory.
+- Decisions.
+- Technical debt.
+- AI instructions.
+- Tasks.
+- Workflows.
+- Usage and costs.
+- Activity timeline.
+
+## Workflow Studio
+
+Main features:
+- Diagram canvas.
+- Node details.
+- Workflow navigation.
+- Execution sequence.
+- Voice narration.
+- Beginner and advanced explanations.
+- Source references.
+- Export.
+
+## Memory Center
+
+Users must be able to:
+- Search memories.
+- Inspect their sources.
+- See confidence and freshness.
+- Correct information.
+- Approve suggested memories.
+- Change memory scope.
+- Export information.
+- Request deletion.
+
+## AI Usage Dashboard
+
+Display:
+- Total tokens.
+- Input/output breakdown.
+- Provider and model breakdown.
+- Project consumption.
+- Cost and estimates separately.
+- Daily and monthly trends.
+- Budget alerts.
+- Optimization opportunities.
+
+---
+
+# 11. Security, Privacy and Trust Requirements
+
+These are mandatory product requirements.
+
+1. No background collection without user authorization.
+2. Clear permissions for every integration.
+3. Separate global memory from project memory.
+4. Encrypt credentials and sensitive stored data.
+5. Provide user-controlled memory review and deletion.
+6. Maintain audit logs for automated actions.
+7. Require approval for destructive operations.
+8. Never expose API keys to browser interfaces or logs.
+9. Apply tenant isolation for teams and organizations.
+10. Verify automation outcomes before claiming success.
+11. Distinguish verified information from AI-generated inference.
+12. Clearly communicate integration limitations.
+13. Provide data export and account deletion workflows.
+14. Use least-privilege access.
+15. Protect uploaded documents and repository data.
+
+---
+
+# 12. MVP Scope
+
+The entire vision is large. The first release must prove the central intelligence loop without attempting every integration or autonomous feature.
+
+## MVP — Version 1
+
+### Must build
+
+- Authentication.
+- User dashboard.
+- Project management.
+- Manual AI conversation import.
+- Unified structured memory.
+- Memory source and confidence tracking.
+- Memory review and correction.
+- Personal Intelligence profile.
+- Basic Workstyle DNA.
+- Project DNA from uploaded project documentation and authorized repository access.
+- Context preparation and compression.
+- Context quality scoring.
+- AI instruction generation.
+- AI handoff package.
+- Basic visual workflow generation.
+- Basic voice input and narration.
+- AI token and usage tracking for supported APIs.
+- Basic cost calculations using versioned pricing.
+- Integration management.
+- Permission and audit foundation.
+
+### Defer until later
+
+- Full multi-agent autonomous coding.
+- Broad automatic capture across every AI website.
+- Advanced realtime voice.
+- Full desktop and mobile applications.
+- Marketplace.
+- Enterprise team intelligence.
+- Advanced what-if simulations.
+- Extensive third-party automation.
+- Cross-provider exact subscription usage tracking.
+
+The MVP must still be architected so these capabilities can be added without rewriting the core system.
+
+---
+
+# 13. Development Roadmap
+
+## Phase 0 — Foundation
+
+- Finalize product requirements.
+- Create architecture diagrams.
+- Define database schema.
+- Define API contracts.
+- Establish coding standards.
+- Create authentication and permission foundations.
+- Set up development and testing environments.
+
+## Phase 1 — Memory Foundation
+
+- Dashboard.
+- User accounts.
+- Projects.
+- Conversation import.
+- Memory extraction.
+- Memory storage.
+- Search.
+- Provenance.
+- Review and deletion controls.
+
+## Phase 2 — Personal and Project Intelligence
+
+- Workstyle DNA.
+- Personal AI Identity.
+- Project DNA scanner.
+- Project memory.
+- Decision timeline.
+- Failure memory.
+- Project onboarding.
+
+## Phase 3 — Context Intelligence
+
+- Context retrieval.
+- Context compression.
+- Context quality scoring.
+- Instruction compiler.
+- Context export.
+- AI handoff protocol.
+
+## Phase 4 — Visual and Voice Intelligence
+
+- Workflow Studio.
+- Interactive architecture diagrams.
+- Voice input.
+- Voice narration.
+- Project-aware explanations.
+
+## Phase 5 — AI Usage Intelligence
+
+- Provider usage adapters.
+- Normalized usage events.
+- Token analytics.
+- Pricing snapshots.
+- Project-wise cost analytics.
+- Budget alerts.
+- Optimization recommendations.
+
+## Phase 6 — Integrations and Automation
+
+- Chrome extension.
+- VS Code extension.
+- GitHub integration.
+- MCP server.
+- Permission manager.
+- Approval-based automation.
+- Testing and verification.
+
+## Phase 7 — Advanced Intelligence
+
+- Multi-agent collaboration.
+- Advanced procedural memory.
+- What-if simulator.
+- Personal AI skills library.
+- Proactive intelligence.
+- Team intelligence.
+- Marketplace.
+- Developer API.
+
+---
+
+# 14. Product Success Metrics
+
+Measure whether ContextBridge actually improves AI-assisted work.
+
+## Memory quality
+
+- Memory retrieval relevance.
+- Memory correction rate.
+- Duplicate memory rate.
+- Stale memory rate.
+- User-confirmed memory accuracy.
+
+## Project understanding
+
+- Accuracy of project architecture descriptions.
+- Correct identification of project conventions.
+- Relevant context retrieval rate.
+- Project onboarding time.
+
+## Cross-AI continuity
+
+- Successful handoff rate.
+- Time required to resume a task.
+- Repeated explanation reduction.
+- Missing-context incidents.
+
+## Workflow intelligence
+
+- Workflow explanation accuracy.
+- Source-grounded diagram percentage.
+- User comprehension feedback.
+- Workflow reuse rate.
+
+## AI efficiency
+
+- Token consumption per completed task.
+- Cost per completed task.
+- Repeated correction rate.
+- Model selection effectiveness.
+- Context compression effectiveness.
+
+## Trust and safety
+
+- Unauthorized execution incidents.
+- Approval compliance.
+- Automation verification success.
+- Memory provenance coverage.
+
+The product should optimize for successful, reliable work—not merely the number of AI interactions.
+
+---
+
+# 15. Key Product Risks and Mitigations
+
+| Risk | Mitigation |
+|---|---|
+| AI platforms restrict access | Official integrations, authorized adapters and import/export fallback |
+| Incorrect memories | Evidence, confidence, review and correction |
+| Incorrect project analysis | Source references and verification |
+| Excessive feature complexity | Focused MVP and modular architecture |
+| Unsafe automation | Permission engine and explicit approvals |
+| Inaccurate token tracking | Provider-reported versus estimated data labels |
+| Integration breakage | Versioned adapters and health monitoring |
+| Privacy concerns | User-controlled capture, encryption and deletion |
+| High operating costs | Context optimization, model routing and budgets |
+| Weak differentiation | Validate the integrated intelligence loop with real users |
+
+---
+
+# 16. Definition of MVP Completion
+
+The first release is not complete merely because the screens work.
+
+It should demonstrate this end-to-end scenario:
+
+1. A user creates an account.
+2. The user imports an AI conversation.
+3. ContextBridge extracts useful memories.
+4. The user reviews and approves relevant memories.
+5. The user creates a project.
+6. ContextBridge analyzes the project's available documentation or repository.
+7. It builds the Project DNA profile.
+8. The user asks for a feature implementation plan.
+9. ContextBridge combines personal and project context.
+10. It generates relevant instructions and a context package.
+11. It produces a visual explanation of the proposed workflow.
+12. The user can transfer the task to a supported AI assistant.
+13. The system records available usage information.
+14. The user can inspect the task, context, cost and decisions.
+15. New verified outcomes can improve future recommendations.
+
+This scenario is the MVP's central acceptance test.
+
+---
+
+# 17. Final Product Principle
+
+ContextBridge must not become another generic chatbot, note-taking tool or AI wrapper.
+
+Its central responsibility is to maintain trustworthy continuity between:
+
+- The person.
+- Their knowledge.
+- Their projects.
+- Their AI assistants.
+- Their workflows.
+- Their decisions.
+- Their outcomes.
+- Their AI usage and expenditure.
+
+**The defining product loop:**
+
+Understand the person → Understand the project → Prepare the right context → Connect the right AI → Support the work → Verify the outcome → Learn from the result.
+
+That is the foundation on which the entire ContextBridge ecosystem should be built.

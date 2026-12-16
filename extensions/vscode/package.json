@@ -1,0 +1,85 @@
+{
+  "name": "contextbridge-vscode",
+  "displayName": "ContextBridge",
+  "description": "ContextBridge continuous intelligence for VS Code: generate/inject context, prepare handoffs, and report working state to your local ContextBridge API. Local-first, no cloud.",
+  "version": "1.0.0",
+  "publisher": "contextbridge",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "AI", "Chat"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "icon": "media/icon.png",
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./tsconfig.json",
+    "watch": "tsc -watch -p ./tsconfig.json",
+    "typecheck": "tsc -p ./tsconfig.json --noEmit"
+  },
+  "contributes": {
+    "commands": [
+      { "command": "contextbridge.login", "title": "Sign In", "category": "ContextBridge" },
+      { "command": "contextbridge.logout", "title": "Sign Out", "category": "ContextBridge" },
+      { "command": "contextbridge.selectProject", "title": "Select Project", "category": "ContextBridge" },
+      { "command": "contextbridge.generateContext", "title": "Generate Context Package", "category": "ContextBridge" },
+      { "command": "contextbridge.injectContext", "title": "Generate & Inject Context at Cursor", "category": "ContextBridge" },
+      { "command": "contextbridge.prepareHandoff", "title": "Prepare AI Handoff", "category": "ContextBridge" },
+      { "command": "contextbridge.workingState", "title": "Show Project Working State", "category": "ContextBridge" },
+      { "command": "contextbridge.reportProgress", "title": "Report Progress to Working State", "category": "ContextBridge" },
+      { "command": "contextbridge.scanProjectDNA", "title": "Scan Project DNA (Read-Only)", "category": "ContextBridge" },
+      { "command": "contextbridge.openDashboard", "title": "Open ContextBridge Dashboard", "category": "ContextBridge" },
+      { "command": "contextbridge.status", "title": "Show Connection Status", "category": "ContextBridge" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "contextbridge.injectContext", "when": "editorTextFocus", "group": "1_modification" },
+        { "command": "contextbridge.generateContext", "when": "editorTextFocus", "group": "1_modification" }
+      ],
+      "explorer/context": [
+        { "command": "contextbridge.scanProjectDNA", "when": "explorerViewletVisible", "group": "inline" }
+      ]
+    },
+    "configuration": {
+      "title": "ContextBridge",
+      "properties": {
+        "contextbridge.apiUrl": {
+          "type": "string",
+          "default": "http://localhost:3001/api/v1",
+          "description": "ContextBridge API base URL (local server)."
+        },
+        "contextbridge.webUrl": {
+          "type": "string",
+          "default": "http://localhost:5173",
+          "description": "ContextBridge web dashboard URL."
+        },
+        "contextbridge.projectId": {
+          "type": "string",
+          "default": "",
+          "description": "Default project UUID. Override with the Select Project command."
+        },
+        "contextbridge.targetPlatform": {
+          "type": "string",
+          "enum": ["claude_md", "agents_md", "cursor_rules", "copilot_instructions", "generic_prompt"],
+          "default": "agents_md",
+          "description": "Platform format for generated instructions."
+        },
+        "contextbridge.tokenBudget": {
+          "type": "number",
+          "default": 3000,
+          "minimum": 500,
+          "description": "Token budget for generated context packages."
+        },
+        "contextbridge.autoReportFileChanges": {
+          "type": "boolean",
+          "default": false,
+          "description": "Opt-in: automatically report saves (path + SHA-256 only, never file contents) to Working State. Off by default for privacy."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.6",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.6.3"
+  }
+}

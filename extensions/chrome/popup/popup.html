@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContextBridge</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      width: 340px;
+      padding: 16px;
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    h1 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h1 .logo { font-size: 20px; }
+    .section { margin-bottom: 16px; padding: 12px; background: white; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .section h2 { font-size: 14px; margin-bottom: 8px; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 12px; margin-bottom: 4px; color: #64748b; }
+    .form-group input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .form-group input:focus { outline: none; border-color: #4f46e5; }
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      background: #4f46e5;
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    button:hover { background: #4338ca; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    button.secondary { background: #f1f5f9; color: #475569; }
+    button.secondary:hover { background: #e2e8f0; }
+    .status { font-size: 12px; margin-top: 8px; padding: 6px; border-radius: 4px; }
+    .status.success { background: #dcfce7; color: #166534; }
+    .status.error { background: #fee2e2; color: #991b1b; }
+    .status.info { background: #e0f2fe; color: #0c4a6e; }
+    .hidden { display: none; }
+    .small { font-size: 12px; color: #64748b; }
+    .divider { height: 1px; background: #e2e8f0; margin: 12px 0; }
+  </style>
+</head>
+<body>
+  <h1><span class="logo">🌉</span> ContextBridge</h1>
+  <button id="btn-logout" class="secondary hidden">Sign Out</button>
+
+  <div id="web-sign-in" class="section">
+    <p>Use the dashboard to sign in from this browser. For the extension, open ContextBridge from Chrome’s Extensions menu.</p>
+    <a href="http://localhost:5173/login">Open ContextBridge sign-in</a>
+  </div>
+
+  <div id="auth-section" class="section hidden">
+    <h2>Authentication</h2>
+    <div id="auth-status" class="status hidden"></div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="login-email" placeholder="you@example.com" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-password" placeholder="••••••••" />
+    </div>
+    <button id="btn-login">Sign In</button>
+    <button id="btn-register" class="secondary">Create Account</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <div id="context-section" class="section hidden">
+    <h2>Context Package</h2>
+    <div class="form-group">
+      <label for="project">Project for context, handoffs, and progress</label>
+      <select id="project" disabled>
+        <option value="">Select a project</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Task Title</label>
+      <input type="text" id="ctx-task-title" placeholder="Implement rate limiting" />
+    </div>
+    <div class="form-group">
+      <label>Objective</label>
+      <input type="text" id="ctx-query-text" placeholder="Add RBAC-safe rate limiting to public endpoints" />
+    </div>
+    <div class="form-group">
+      <label>Platform</label>
+      <input type="text" id="ctx-platform" value="claude_md" readonly style="background:#f1f5f9;cursor:not-allowed;" />
+    </div>
+    <div class="form-group">
+      <label>Token Budget</label>
+      <input type="number" id="ctx-token-budget" value="3000" min="500" />
+    </div>
+    <button id="btn-generate-context">Generate Context Package</button>
+    <button id="btn-insert-context" class="secondary hidden">Prepare to Insert on Current Tab</button>
+    <div id="context-status" class="status hidden"></div>
+    <div id="context-result" style="margin-top:8px; font-size:11px; color:#64748b; word-break:break-all;"></div>
+  </div>
+
+  <div id="handoff-section" class="section hidden">
+    <h2>AI Handoff</h2>
+    <p class="small">Prepare a portable handoff for another AI assistant.</p>
+    <div class="form-group">
+      <label>Task Title</label>
+      <input type="text" id="handoff-task-title" placeholder="Implement rate limiting" />
+    </div>
+    <div class="form-group">
+      <label>Objective</label>
+      <input type="text" id="handoff-objective" placeholder="Add RBAC-safe rate limiting" />
+    </div>
+    <div class="form-group">
+      <label>Provider</label>
+      <select id="handoff-provider">
+        <option value="manual_copy">Manual Copy (always available)</option>
+        <option value="openai">OpenAI (requires API key)</option>
+        <option value="gemini">Gemini (requires API key)</option>
+        <option value="ollama">Ollama (local)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Context Package ID</label>
+      <input type="text" id="handoff-context-package-id" placeholder="Leave empty for new task" />
+    </div>
+    <div class="form-group">
+      <label>Rendered Prompt</label>
+      <textarea id="handoff-rendered-prompt" rows="3" placeholder="Leave empty to use generated context or the objective"></textarea>
+    </div>
+    <button id="btn-create-handoff">Create Handoff</button>
+    <div id="handoff-status" class="status hidden"></div>
+  </div>
+
+  <div id="working-state-section" class="section hidden">
+    <h2>Working State</h2>
+    <div class="form-group">
+      <label>Progress Note</label>
+      <input type="text" id="ws-note" placeholder="Implemented rate limiting guard" />
+    </div>
+    <div class="form-group">
+      <label>Actor Provider</label>
+      <input type="text" id="ws-actor-provider" placeholder="claude_code" />
+    </div>
+    <button id="btn-report-state">Report Progress</button>
+    <div id="ws-status" class="status hidden"></div>
+  </div>
+
+  <div class="divider"></div>
+  <p class="small">ContextBridge API: http://localhost:3001</p>
+  <p class="small">Make sure the API server is running before using the extension.</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
